@@ -22,22 +22,22 @@ jobs:
     - name: list files
       run: ls -l
 
-    # - name: get the version
-    #   run: |
-    #     # if you store it in GITHUB_ENV, you can use in other steps in the same job
-    #     echo "APP_VERSION=$(git rev-parse --short=7 HEAD)" >> $GITHUB_ENV
+    - name: get the version
+      run: |
+        # if you store it in GITHUB_ENV, you can use in other steps in the same job
+        echo "APP_VERSION=$(git rev-parse --short=7 HEAD)" >> $GITHUB_ENV
 
-    # - name: print inputs
-    #   run: |
-    #     echo ${{ inputs.project }}
-    #     echo "version: ${APP_VERSION}"
+    - name: print inputs
+      run: |
+        echo ${{ inputs.project }}
+        echo "version: ${APP_VERSION}"
 
-    # - name: install dependencies
-    #   run: npm install
+    - name: install dependencies
+      run: npm install
    
-    # - name: run unit tests
-    #   id: unit_tests
-    #   run: echo "run unit tests"
+    - name: run unit tests
+      id: unit_tests
+      run: echo "run unit tests"
 
     # - name: Update unit tests status
     #   if: always()
@@ -48,11 +48,11 @@ jobs:
     #     context: UNIT_TESTS
     #     description: ${{ steps.unit_tests.outcome }}  
 
-    # - name: docker build
-    #   id: docker_build
-    #   run: |
-    #     docker build -t ${ACC_ID}.dkr.ecr.us-east-1.amazonaws.com/${{ inputs.project }}/${{ inputs.component }}:${APP_VERSION} .
-    #     docker images
+    - name: docker build
+      id: docker_build
+      run: |
+        docker build -t ${ACC_ID}.dkr.ecr.us-east-1.amazonaws.com/${{ inputs.project }}/${{ inputs.component }}:${APP_VERSION} .
+        docker images
 
     # - name: Update docker build status
     #   if: always()
